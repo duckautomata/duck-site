@@ -44,35 +44,29 @@
                 } catch (e) {}
             })();
         </script>
-        <style>
-            body {
-                background-color: #f0f2f5;
-            }
-            html[data-theme="dark"] body {
-                background-color: #1a202c;
-            }
-        </style>
+        <link rel="stylesheet" href="/src/style.css" />
     </head>
 
     <body>
-        <header class="hero">
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch" for="theme-toggle" title="Toggle theme">
-                    <input type="checkbox" id="theme-toggle" />
-                    <span class="slider"></span>
-                </label>
+        <header>
+            <div>
+                <h1>Duck Automata Websites</h1>
+                <p>Made for my fellow Dragoons and Aiboos.</p>
             </div>
-
-            <h1>Duck Automata Websites</h1>
-            <p class="hub-description">A central hub for all the websites I made for my fellow Dragoons and Aiboos.</p>
+            <div class="theme-switch">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+                </svg>
+                <input type="checkbox" id="theme-toggle" title="Dark theme" aria-label="Dark theme" />
+            </div>
         </header>
 
         <div class="toolbar">
             <div class="toolbar-inner">
                 <div class="search-wrapper">
-                    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <circle cx="11" cy="11" r="7" />
-                        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16.5 16.5 21 21M4 11a7 7 0 1 0 14 0 7 7 0 0 0-14 0" />
                     </svg>
                     <input
                         type="search"
@@ -98,7 +92,7 @@
         <main id="site-grid"></main>
 
         <div id="lightbox-modal" class="lightbox">
-            <span class="lightbox-close" role="button" aria-label="Close">&times;</span>
+            <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
             <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous example" hidden>
                 &#8249;
             </button>

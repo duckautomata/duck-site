@@ -77,7 +77,6 @@ describe("grid", () => {
         expect(grid.innerHTML).toContain("test_dark_img_p.webp");
 
         // Example thumbnails
-        expect(grid.innerHTML).toContain("Examples");
         expect(grid.innerHTML).toContain("ex_light_1_t.webp");
         expect(grid.innerHTML).toContain("ex_dark_1_t.webp");
 
@@ -98,20 +97,26 @@ describe("grid", () => {
         expect(otherCard.querySelector(".example-more").textContent).toBe("+2");
     });
 
-    it("leads the tag list with a colored chip per streamer", () => {
+    it("leads the tag list with the streamers", () => {
         renderGrid();
 
         const tags = [...document.querySelectorAll('.site-card[data-site-id="other-site"] .tag')];
         expect(tags.map((tag) => tag.textContent)).toEqual(["Doki", "Mint", "Games"]);
-        expect(tags[0].className).toBe("tag tag-streamer tag-doki");
-        expect(tags[1].className).toBe("tag tag-streamer tag-mint");
+        expect(tags[0].className).toBe("tag tag-doki");
+        expect(tags[1].className).toBe("tag tag-mint");
     });
 
-    it("shows a single streamer chip for a single-streamer site", () => {
+    it("shows a single streamer for a single-streamer site", () => {
         renderGrid();
 
         const tags = [...document.querySelectorAll('.site-card[data-site-id="test-site"] .tag')];
         expect(tags.map((tag) => tag.textContent)).toEqual(["Doki", "Archives"]);
+    });
+
+    it("has a single link per card, on the title", () => {
+        const links = [...document.querySelectorAll(".site-card a")];
+        expect(links.map((link) => link.textContent)).toEqual(["Test Site", "Other Site"]);
+        expect(links[0].getAttribute("href")).toBe("./test/");
     });
 
     it("collects the tags used across every site", () => {
@@ -147,14 +152,12 @@ describe("grid", () => {
             expect(card.querySelector(".card-toggle").getAttribute("aria-expanded")).toBe("false");
         });
 
-        it("shows streamers as colored dots on the compact card", () => {
+        it("shows the same tags on the compact card", () => {
             star("other-site");
             renderGrid();
 
-            const dots = [...document.querySelectorAll('.site-card[data-site-id="other-site"] .streamer-dot')];
-            expect(dots.map((dot) => dot.getAttribute("aria-label"))).toEqual(["Doki", "Mint"]);
-            expect(dots[0].classList.contains("streamer-dot-doki")).toBe(true);
-            expect(dots[1].classList.contains("streamer-dot-mint")).toBe(true);
+            const tags = [...document.querySelectorAll('.is-compact[data-site-id="other-site"] .tag')];
+            expect(tags.map((tag) => tag.textContent)).toEqual(["Doki", "Mint", "Games"]);
         });
 
         it("uses the thumbnail image for the compact card", () => {
@@ -178,7 +181,7 @@ describe("grid", () => {
             expect(card.classList.contains("is-compact")).toBe(false);
             expect(card.querySelector(".description").textContent).toBe("A test site description.");
             // Still starred, so it stays in the starred section.
-            expect(document.querySelector(".grid-section.starred-section .site-card").dataset.siteId).toBe("test-site");
+            expect(document.querySelector(".grid-section .site-card").dataset.siteId).toBe("test-site");
         });
 
         it("collapses an expanded starred card again", () => {
@@ -274,7 +277,7 @@ describe("grid", () => {
 
             expect(isStarred("other-site")).toBe(false);
             expect(document.querySelectorAll(".grid-section")).toHaveLength(1);
-            expect(document.querySelector(".section-heading").textContent).toContain("All Sites");
+            expect(document.querySelector(".section-heading")).toBeNull();
         });
 
         it("renders sites already starred in localStorage at the top", () => {
@@ -283,7 +286,7 @@ describe("grid", () => {
             renderGrid();
 
             const firstSection = document.querySelector(".grid-section");
-            expect(firstSection.classList.contains("starred-section")).toBe(true);
+            expect(firstSection.querySelector(".section-heading").textContent).toBe("Starred");
             expect(firstSection.querySelector(".site-card").dataset.siteId).toBe("test-site");
         });
 
@@ -340,7 +343,18 @@ describe("grid", () => {
             input.dispatchEvent(new Event("input"));
 
             expect(document.querySelectorAll(".site-card")).toHaveLength(0);
-            expect(document.querySelector(".empty-state").textContent).toContain("nothing here");
+            expect(document.querySelector(".empty-state").textContent).toBe("No sites match “nothing here”");
+        });
+
+        it("names the filter when a search finds nothing in it", () => {
+            document.querySelector('.star-button[data-star-id="test-site"]').click();
+            chip("Starred").click();
+            const input = document.getElementById("site-search");
+
+            input.value = "other";
+            input.dispatchEvent(new Event("input"));
+
+            expect(document.querySelector(".empty-state").textContent).toBe("No sites match “other” in Starred");
         });
 
         it("clears the search from the clear button", () => {
@@ -375,7 +389,7 @@ describe("grid", () => {
             initGrid();
             document.querySelector('.star-button[data-star-id="test-site"]').click();
 
-            chip("★ Starred").click();
+            chip("Starred").click();
 
             expect(document.querySelectorAll(".grid-section")).toHaveLength(1);
             expect(document.querySelectorAll(".site-card")).toHaveLength(1);
@@ -386,7 +400,7 @@ describe("grid", () => {
             initGrid();
             clearStarred();
 
-            chip("★ Starred").click();
+            chip("Starred").click();
 
             expect(document.querySelector(".empty-state").textContent).toContain("No starred sites yet");
         });

@@ -8,7 +8,7 @@ export const sites = [
         id: "doki-world-tour",
         title: "Doki's World Tour",
         url: "./doki-world-tour/",
-        description: "An interactive world map displaying all the events Doki has been to over the years.",
+        description: "A world map of the events Doki has been to over the years.",
         tags: ["Archives"],
         streamers: ["doki"],
         displayImageLight: "Zdm9mg8zjQaFT2XiahgzjX",
@@ -95,8 +95,7 @@ export const sites = [
         id: "archived-transcript",
         title: "Archived-Transcripts",
         url: "./archived-transcript/",
-        description:
-            "Search and view transcripts of a livestream! Use the site to: Search for where something was said. Graph word usage over time. And more.",
+        description: "Search past stream transcripts for where something was said, and graph word usage over time.",
         tags: ["Transcripts"],
         streamers: ["doki", "mint"],
         displayImageLight: "94yC3QcbgBNGDq9His5UdL",
@@ -108,7 +107,7 @@ export const sites = [
         title: "Live-Transcripts",
         url: "./live-transcript/",
         description:
-            "View the transcript of an active or previously active livestream in near real-time! Use the site to: View what was said in the event you missed it or didn't hear it correctly. Playback and download audio segments for each transcribed line. Graph word usage over time. And much more.",
+            "Read a stream's transcript live or afterwards, play or download the audio of any line, and graph word usage over time.",
         tags: ["Transcripts"],
         streamers: ["doki", "mint"],
         displayImageLight: "z7YXnyTQ4HG7G5AhFMAYx",

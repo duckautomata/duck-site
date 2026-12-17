@@ -1,0 +1,12 @@
+@import "./base.css";
+
+body {
+    padding-top: 30vh;
+    text-align: center;
+}
+
+a {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--accent-color);
+}

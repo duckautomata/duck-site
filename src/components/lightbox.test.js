@@ -25,13 +25,10 @@ describe("lightbox", () => {
 
     afterEach(() => {
         document.documentElement.innerHTML = "";
-        delete window.openLightbox;
     });
 
-    it("initLightbox binds close button, modal click, and window scope", () => {
+    it("initLightbox binds close button and modal click", () => {
         initLightbox();
-
-        expect(typeof window.openLightbox).toBe("function");
 
         const modal = document.getElementById("lightbox-modal");
         const modalImg = document.getElementById("lightbox-img");
@@ -63,9 +60,9 @@ describe("lightbox", () => {
         const modalImg = document.getElementById("lightbox-img");
 
         expect(modal.style.display).toBe("flex");
-        expect(modalImg.getAttribute("data-light-src")).toContain("site_light.png");
-        expect(modalImg.getAttribute("data-dark-src")).toContain("site_dark.png");
-        expect(modalImg.src).toContain("site_light.png");
+        expect(modalImg.getAttribute("data-light-src")).toContain("site_light_p.webp");
+        expect(modalImg.getAttribute("data-dark-src")).toContain("site_dark_p.webp");
+        expect(modalImg.src).toContain("site_light_p.webp");
     });
 
     it("openLightbox sets proper sources based on dark theme", () => {
@@ -74,7 +71,7 @@ describe("lightbox", () => {
 
         const modalImg = document.getElementById("lightbox-img");
 
-        expect(modalImg.src).toContain("site_dark.png");
+        expect(modalImg.src).toContain("site_dark_p.webp");
     });
 
     it("closeLightbox hides modal and clears sources", () => {
@@ -102,7 +99,7 @@ describe("lightbox", () => {
         it("opens on the clicked image within its group", () => {
             openLightbox("b_light", "b_dark", GROUP);
 
-            expect(document.getElementById("lightbox-img").src).toContain("b_light.png");
+            expect(document.getElementById("lightbox-img").src).toContain("b_light_p.webp");
             expect(document.getElementById("lightbox-counter").textContent).toBe("2 / 3");
             expect(document.querySelector(".lightbox-next").hidden).toBe(false);
         });
@@ -112,14 +109,14 @@ describe("lightbox", () => {
             openLightbox("a_light", "a_dark", GROUP);
 
             stepLightbox(1);
-            expect(modalImg.src).toContain("b_light.png");
+            expect(modalImg.src).toContain("b_light_p.webp");
 
             stepLightbox(-1);
             stepLightbox(-1);
-            expect(modalImg.src).toContain("c_light.png");
+            expect(modalImg.src).toContain("c_light_p.webp");
 
             stepLightbox(1);
-            expect(modalImg.src).toContain("a_light.png");
+            expect(modalImg.src).toContain("a_light_p.webp");
         });
 
         it("navigates and closes with the keyboard", () => {
@@ -129,10 +126,10 @@ describe("lightbox", () => {
             openLightbox("a_light", "a_dark", GROUP);
 
             document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
-            expect(modalImg.src).toContain("b_light.png");
+            expect(modalImg.src).toContain("b_light_p.webp");
 
             document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }));
-            expect(modalImg.src).toContain("a_light.png");
+            expect(modalImg.src).toContain("a_light_p.webp");
 
             document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
             expect(modal.style.display).toBe("none");

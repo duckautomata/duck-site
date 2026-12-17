@@ -6,6 +6,10 @@ export default defineConfig(({ mode }) => {
     return {
         publicDir: mode === "dev" ? "public-dev" : "public",
         appType: "mpa",
+        build: {
+            // Everything is inlined into the page, so there's nothing to preload.
+            modulePreload: { polyfill: false },
+        },
         test: {
             environment: "jsdom",
         },

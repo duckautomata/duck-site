@@ -1,4 +1,3 @@
-import "./style.css";
 import { initTheme } from "./components/theme.js";
 import { initLightbox } from "./components/lightbox.js";
 import { initGrid } from "./components/grid.js";
@@ -8,5 +7,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initLightbox();
     initGrid();
-    initEnvironmentBadge();
+    if (import.meta.env.VITE_ENVIRONMENT !== "prod") initEnvironmentBadge();
 });

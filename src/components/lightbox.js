@@ -5,7 +5,7 @@ let gallery = [];
 let position = 0;
 
 function fullSrc(id) {
-    return `${CDN_BASE}/${id}.png`;
+    return `${CDN_BASE}/${id}_p.webp`;
 }
 
 function updateControls() {
@@ -117,7 +117,4 @@ export function initLightbox() {
             else if (event.key === "ArrowRight") stepLightbox(1);
         });
     }
-
-    // Make openLightbox available globally since inline HTML uses onclick=""
-    window.openLightbox = openLightbox;
 }
